@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,4 +22,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/tasks', function () {
         return 'タスク一覧';
     })->name('tasks.index');
+    Route::resource('categories', CategoryController::class);
 });
