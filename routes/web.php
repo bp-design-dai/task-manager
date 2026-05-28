@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TaskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,8 +20,6 @@ Route::get('/', function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/tasks', function () {
-        return 'タスク一覧';
-    })->name('tasks.index');
+    Route::resource('tasks', TaskController::class);
     Route::resource('categories', CategoryController::class);
 });
