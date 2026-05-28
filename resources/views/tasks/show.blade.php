@@ -15,16 +15,21 @@
     <p>優先度: {{ $task->priority_label }}</p>
     <p>説明: {{ $task->description }}</p>
 
-    <a href="{{ route('tasks.edit', $task) }}">編集</a>
+    @can('update', $task)
+        <a href="{{ route('tasks.edit', $task) }}">編集</a>
+    @endcan
 
-    <form action="{{ route('tasks.destroy', $task) }}" method="POST">
-        @csrf
-        @method('DELETE')
 
-        <button type="submit">
-            削除
-        </button>
-    </form>
+    @can('delete', $task)
+        <form action="{{ route('tasks.destroy', $task) }}" method="POST">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit">
+                削除
+            </button>
+        </form>
+    @endcan
 
     <a href="{{ route('tasks.index') }}">戻る</a>
 
